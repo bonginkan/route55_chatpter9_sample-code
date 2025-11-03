@@ -1,0 +1,171 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 天気APIを活用したDify
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.2
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: end
+      id: 1727504893568-source-1727504924186-target
+      source: '1727504893568'
+      sourceHandle: source
+      target: '1727504924186'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: http-request
+      id: 1727504881956-source-1727504893568-target
+      source: '1727504881956'
+      sourceHandle: source
+      target: '1727504893568'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 開始
+        type: start
+        variables:
+        - label: latitude
+          max_length: 48
+          options: []
+          required: true
+          type: number
+          variable: latitude
+        - label: longitude
+          max_length: 48
+          options: []
+          required: true
+          type: number
+          variable: longitude
+        - label: timezone
+          max_length: 48
+          options:
+          - Asia/Tokyo
+          - America/New_York
+          - Europe/London
+          - Australia/Sydney
+          - America/Los_Angeles
+          - Europe/Berlin
+          - Asia/Shanghai
+          - Asia/Kolkata
+          - America/Chicago
+          - America/Denver
+          - Europe/Paris
+          - America/Sao_Paulo
+          - Asia/Dubai
+          - Africa/Johannesburg
+          - Europe/Moscow
+          required: true
+          type: select
+          variable: timezone
+      height: 142
+      id: '1727504881956'
+      position:
+        x: 30
+        y: 289
+      positionAbsolute:
+        x: 30
+        y: 289
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: ''
+          type: none
+        desc: ''
+        headers: ''
+        method: get
+        params: ''
+        selected: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTPリクエスト
+        type: http-request
+        url: https://api.open-meteo.com/v1/forecast?latitude={{#1727504881956.latitude#}}&longitude={{#1727504881956.longitude#}}&hourly=temperature_2m&timezone={{#1727504881956.timezone#}}
+        variables: []
+      height: 178
+      id: '1727504893568'
+      position:
+        x: 334
+        y: 289
+      positionAbsolute:
+        x: 334
+        y: 289
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1727504893568'
+          - body
+          variable: text
+        selected: false
+        title: 終了
+        type: end
+      height: 90
+      id: '1727504924186'
+      position:
+        x: 638
+        y: 289
+      positionAbsolute:
+        x: 638
+        y: 289
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -18.579156547574712
+      y: -59.20442541840748
+      zoom: 0.7950929998568194

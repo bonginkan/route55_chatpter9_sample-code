@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}物件推薦{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>物件推薦</h1>
+    <form method="post">
+        <label for="user_preferences">希望条件:</label>
+        <textarea id="user_preferences" name="user_preferences" rows="4" placeholder="例：渋谷駅近くのペット可物件" required>{{ request.form.user_preferences }}</textarea>
+
+        <label for="min_rent">最小家賃 (円):</label>
+        <input type="number" id="min_rent" name="min_rent" min="0" value="{{ request.form.min_rent }}">
+
+        <label for="max_rent">最大家賃 (円):</label>
+        <input type="number" id="max_rent" name="max_rent" min="0" value="{{ request.form.max_rent }}">
+
+        <button type="submit">物件を推薦してもらう</button>
+    </form>
+
+    {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if recommendations %}
+        <div class="recommendation-log">
+            <p>以下の{{ recommendations|length }}つの物件をおすすめします。</p>
+            <ol>
+                {% for prop in recommendations %}
+                    <li>
+                        <strong>{{ prop.property_name }}</strong>
+                        <ul>
+                            <li><strong>物件ID:</strong> {{ prop.property_id }}</li>
+                            <li><strong>エリア:</strong> {{ prop.area }}</li>
+                            <li><strong>最寄り駅:</strong> {{ prop.station }}駅（駅からの距離: {{ prop.walk_time }}分）</li>
+                            <li><strong>家賃:</strong> {{ prop.rent }}円</li>
+                            <li><strong>間取り:</strong> {{ prop.layout }}</li>
+                            <li><strong>築年数:</strong> {{ prop.build_age }}年</li>
+                            <li><strong>設備:</strong> {{ prop.equipment }}</li>
+                            <li><strong>特徴:</strong> {{ prop.features }}</li>
+                            <li><strong>ペット可:</strong> {{ prop.pet_allowed }}</li>
+                        </ul>
+                    </li>
+                {% endfor %}
+            </ol>
+            <p>ご希望の条件に合う物件をお選びいただければと思います。詳細な情報や内見の手配が必要でしたら、お気軽にお問い合わせください。</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

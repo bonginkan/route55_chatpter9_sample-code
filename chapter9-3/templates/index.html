@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Chat with Memory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <h1>AI Agent Chat Demo</h1>
+        <div id="chat-window">
+            <div id="chat-history"></div>
+        </div>
+        <form id="chat-form" method="post">
+            <input type="text" id="message" name="message" placeholder="Type your message..." required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('chat-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const message = document.getElementById('message').value;
+            const chatHistory = document.getElementById('chat-history');
+
+            // ユーザーのメッセージを表示
+            chatHistory.innerHTML += `<p><strong>You:</strong> ${message}</p>`;
+            document.getElementById('message').value = '';
+
+            // サーバーにリクエストを送信
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+            chatHistory.innerHTML += `<p><strong>AI:</strong> ${data.response}</p>`;
+        });
+    </script>
+</body>
+</html>

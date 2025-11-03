@@ -1,0 +1,6 @@
+venv/
+.venv/
+.env/
+.DS_Store
+__pycache__/
+# Ignore all files in the fold

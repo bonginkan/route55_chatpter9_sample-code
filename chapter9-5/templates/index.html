@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天気チャットアプリ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        input[type="text"], button {
+            padding: 10px;
+            margin: 10px;
+            width: 300px;
+        }
+        .response {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>天気チャットアプリ</h1>
+        <form id="weatherForm">
+            <input type="text" id="prefectureName" name="prefecture_name" placeholder="都道府県名を入力してください">
+            <button type="submit">天気を取得</button>
+        </form>
+        <div class="response" id="response">
+            <p>結果がここに表示されます。</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('weatherForm');
+        const responseDiv = document.getElementById('response');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const prefectureName = document.getElementById('prefectureName').value;
+
+            fetch('/get_weather', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    'prefecture_name': prefectureName
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('サーバーエラーが発生しました');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.error) {
+                    responseDiv.innerHTML = `<p>${data.error}</p>`;
+                } else {
+                    responseDiv.innerHTML = `<p>${data.prefecture}, 気温: ${data.temperature}</p>`;
+                }
+            })
+            .catch(error => {
+                responseDiv.innerHTML = `<p>エラー: ${error.message}</p>`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# {company_name} ウェブサイト制作 提案書
+
+## 1. ウェブサイトの目的
+
+- {website_purpose}
+
+## 2. ターゲットユーザー
+
+- {target_users}
+
+## 3. ウェブサイト構成
+
+**ランディングページ (1ページ構成)**
+
+- **ヘッダー:**
+    - ロゴ
+    - グローバルナビゲーション (ページ内リンク): 
+        - Concept (コンセプト)
+        - Stylist (スタイリスト)
+        - Style (スタイルギャラリー)
+        - Information (サロン情報)
+        - Contact (お問い合わせ)
+- **メインビジュアル:**
+    - {main_visual}
+- **Concept (コンセプト):**
+    - {concept}
+- **Stylist (スタイリスト):**
+    - {stylist}
+- **Style (スタイルギャラリー):**
+    - {style_gallery}
+- **Information (サロン情報):**
+    - {information}
+- **Contact (お問い合わせ):**
+    - {contact}
+- **フッター:**
+    - コピーライト表記
+
+## 4. デザインイメージ
+
+- **洗練された高級感と落ち着きのあるデザイン:**
+    - {design_image}
+- **写真中心のスタイリッシュなレイアウト:**
+    - {photo_layout}
+- **アニメーション効果:**
+    - {animation_effects}

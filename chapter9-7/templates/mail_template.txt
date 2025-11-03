@@ -1,0 +1,12 @@
+{client_name}様
+
+先日は{client_company}の皆様とお会いでき、大変光栄に存じます。
+弊社、{sales_company}の{sales_title}、{sales_name}と申します。
+{meeting_date}の打ち合わせに基づき、ぜひ今後のビジネスに関して具体的にお話させていただければ幸いです。
+
+ご質問やご不明点がございましたら、お気軽にご連絡ください。
+
+今後とも、どうぞよろしくお願い申し上げます。
+
+{sales_name}
+{sales_company}

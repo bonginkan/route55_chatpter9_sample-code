@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Generator</title>
+
+    <!-- Highlight.js のスタイルシート -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/default.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* 内蔵のスタイル：メインスタイルシートがない場合でも基本的なデザイン */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .chat-section {
+            width: 48%;
+        }
+
+        .preview-section {
+            width: 48%;
+        }
+
+        .chat-box {
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .code-container {
+            background-color: #f4f4f4;
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <!-- 左側のチャットセクション -->
+        <div class="chat-section">
+            <h2>Code Generator</h2>
+            <!-- プログラミング言語選択用ドロップダウン -->
+            <label for="language-select">プログラミング言語選択:</label>
+            <select id="language-select" aria-label="プログラミング言語選択">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="java">Java</option>
+                <option value="go">Go</option>
+            </select>
+            <!-- チャットボックス -->
+            <div class="chat-box" aria-live="polite" aria-relevant="additions" role="log">
+                <ul id="chat-log" aria-live="polite"></ul>
+            </div>
+            <input type="text" id="user-input" placeholder="コードの要件を入力..." aria-label="コードの要件を入力" />
+            <button id="send-btn" aria-label="送信ボタン">送信</button>
+        </div>
+
+        <!-- 右側のプレビューペイン -->
+        <div class="preview-section">
+            <h3>生成されたコードプレビュー</h3>
+            <pre><code id="code-preview" class="code-container" aria-live="polite"></code></pre>
+        </div>
+    </div>
+
+    <!-- Highlight.js のスクリプト -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

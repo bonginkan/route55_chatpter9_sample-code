@@ -1,0 +1,35 @@
+{
+  "api_keys": {
+    "llm": "sk-sample-your-openai-api-key-here",
+    "langsmith": "lsv2_sample_your_langsmith_api_key_here"
+  },
+  "model": {
+    "name": "gpt-4o-mini"
+  },
+  "prompts": {
+    "profiling": "agents/prompts/profiling_prompt.txt",
+    "recommendation": "agents/prompts/recommendation_prompt.txt",
+    "approval": "agents/prompts/approval_prompt.txt",
+    "cot_profiling": "agents/prompts/cot_profiling_prompt.txt",
+    "cot_recommendation": "agents/prompts/cot_recommendation_prompt.txt"
+  },
+  "agents": [
+    {
+      "name": "RecommendationAgent",
+      "role": "Recommend properties based on user profile",
+      "config": {
+        "model": {
+          "name": "gpt-4o-mini"
+        },
+        "max_results": 5,
+        "prompts": {
+          "profiling": "agents/prompts/profiling_prompt.txt",
+          "recommendation": "agents/prompts/recommendation_prompt.txt",
+          "approval": "agents/prompts/approval_prompt.txt",
+          "cot_profiling": "agents/prompts/cot_profiling_prompt.txt",
+          "cot_recommendation": "agents/prompts/cot_recommendation_prompt.txt"
+        }
+      }
+    }
+  ]
+}

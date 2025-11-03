@@ -1,0 +1,8 @@
+selenium
+webdriver-manager==3.8.6  # このバージョンを使用
+websockets
+python-dotenv
+beautifulsoup4
+tqdm
+openai>=1.0.0
+tiktoken

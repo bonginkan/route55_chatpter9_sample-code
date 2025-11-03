@@ -1,0 +1,267 @@
+/* 基本スタイル */
+:root {
+    --primary-color: #4A90E2;
+    --secondary-color: #50E3C2;
+    --text-color: #333;
+    --background-color: #FFFFFF;
+    --white: #FFFFFF;
+    --light-gray: #f9f9f9; /* Light Gray */
+    --border-color: #e0e0e0;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ヘッダーとナビゲーション */
+.header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: var(--secondary-color);
+}
+
+.nav-tabs {
+    display: flex;
+}
+
+.nav-tab {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 10px;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-tab:hover, .nav-tab.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* メインコンテンツ */
+.main-content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* 見出しスタイル */
+h1, h2 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2em;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-top: 30px;
+}
+
+/* フォームスタイル */
+form {
+    margin-bottom: 40px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1em;
+    color: var(--text-color);
+}
+
+form input[type="text"],
+form input[type="number"],
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 1em;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    background-color: var(--white); /* 白背景 */
+    color: #000000; /* 黒文字 */
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+    outline: none;
+}
+
+form button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 1em;
+    font-weight: 600;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background-color: var(--secondary-color);
+    box-shadow: 0 4px 12px rgba(80, 227, 194, 0.3);
+}
+
+/* エラーメッセージスタイル */
+.error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* 回答欄スタイル */
+.answer {
+    background-color: var(--light-gray); /* Light Gray 背景 */
+    padding: 15px;
+    border-radius: 10px; /* 丸みを持たせる */
+    color: #000000; /* 黒文字 */
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 軽いシャドウ */
+}
+
+.answer p {
+    color: #000000; /* 黒文字 */
+}
+
+/* 推薦ログスタイル */
+.recommendation-log {
+    background-color: var(--light-gray); /* Light Gray 背景 */
+    padding: 15px;
+    border-radius: 10px; /* 丸みを持たせる */
+    color: #000000; /* 黒文字 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 軽いシャドウ */
+}
+
+.recommendation-log p {
+    color: #000000; /* 黒文字 */
+}
+
+.recommendation-log ol {
+    padding-left: 20px;
+}
+
+.recommendation-log ol li {
+    margin-bottom: 15px;
+}
+
+.recommendation-log ol li ul {
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+.recommendation-log ol li ul li {
+    margin-bottom: 5px;
+}
+
+.recommendation-log strong {
+    color: #000000; /* 黒文字 */
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-tabs {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 0 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.4em;
+    }
+
+    .recommendation-log ol li ul {
+        padding-left: 15px;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form textarea {
+        padding: 10px;
+    }
+
+    form button {
+        padding: 10px;
+    }
+
+    .recommendation-log ol li {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .recommendation-log ol li ul {
+        padding-left: 10px;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form textarea {
+        padding: 8px;
+    }
+
+    form button {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+}

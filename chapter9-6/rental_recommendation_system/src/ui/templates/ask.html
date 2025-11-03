@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}物件に関する質問{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>物件に関する質問</h1>
+    <form method="post" action="/ask">
+        <label for="user_question">ご質問を入力してください：</label><br>
+        <input type="text" id="user_question" name="user_question" placeholder="例：渋谷駅近くのペット可物件はありますか？" required><br>
+        <button type="submit">物件に関する質問をする</button>
+    </form>
+
+    {% if question and answer %}
+        <h2>ご質問：</h2>
+        <p>{{ question }}</p>
+        <h2>回答：</h2>
+        <div class="answer">
+            <p>{{ answer | safe }}</p>
+        </div>
+    {% elif question and not answer %}
+        <div class="error">
+            <p>回答が見つかりませんでした。</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

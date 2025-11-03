@@ -1,0 +1,24 @@
+# 環境変数ファイル
+.env
+
+# 仮想環境ディレクトリ
+venv/
+
+# Pythonのキャッシュディレクトリ
+__pycache__/
+
+# その他のPythonキャッシュファイル
+*.py[cod]
+*.pyo
+
+# Jupyter Notebookのチェックポイント
+.ipynb_checkpoints/
+
+# ログファイル
+*.log
+
+# OS特有のファイル
+.DS_Store
+
+# バックアップファイル
+*~
